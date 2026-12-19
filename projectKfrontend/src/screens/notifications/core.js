@@ -3,12 +3,12 @@ import { ActivityIndicator, FlatList, StyleSheet } from 'react-native';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 
 import { APP_ROUTES } from '../../navigation/routes';
-import { ICONS } from '../../RivalarcUI/assets/icons';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
+import { ICONS } from '../../DropUI/assets/icons';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
 import { useTheme } from '../../customStyles/main';
 import { buildSettingsTheme } from '../settings/themeTokens';
 import { useNotificationStore } from '../../store/notificationStore';

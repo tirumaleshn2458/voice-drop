@@ -52,19 +52,19 @@ import {
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useRecordingSheetStore } from '../../features/recording/recordingSheetStore';
-import { RAvatar } from '../../RivalarcUI/components/RAvatar';
-import { RHeader } from '../../RivalarcUI/components/RHeader';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RGradient } from '../../RivalarcUI/components/RGradient';
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
+import { RAvatar } from '../../DropUI/components/RAvatar';
+import { RHeader } from '../../DropUI/components/RHeader';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RGradient } from '../../DropUI/components/RGradient';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
 import {
   CompactVoiceDropCard,
   VoiceDropCard,
-} from '../../RivalarcUI/features/feed/audioDrop';
-import { SafetyActionSheet } from '../../RivalarcUI/features/safety/SafetyActionSheet';
+} from '../../DropUI/features/feed/audioDrop';
+import { SafetyActionSheet } from '../../DropUI/features/safety/SafetyActionSheet';
 import { useTheme } from '../../customStyles/main';
 import { shouldUseGoogleMapsProvider } from '../../utils/mapProvider';
 import { VOICE_DROP_GOOGLE_DARK_STYLE } from '../../config/googleMapStyle';

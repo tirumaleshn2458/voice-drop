@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { RBottomSheet } from '../../RivalarcUI/components/RBottomSheet';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
+import { RBottomSheet } from '../../DropUI/components/RBottomSheet';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
 import { CreateFlowPanel } from '../../screens/create/core';
 import {
   CREATE_FLOW_STATE,

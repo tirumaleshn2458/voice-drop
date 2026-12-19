@@ -1,7 +1,7 @@
 import {
   computeKeyboardAvoidShift,
   normalizeKeyboardDurationMs,
-} from '../src/RivalarcUI/components/rTextFieldKeyboardAvoid';
+} from '../src/DropUI/components/rTextFieldKeyboardAvoid';
 
 describe('rTextFieldKeyboardAvoid', () => {
   it('returns 0 when keyboard is hidden or invalid', () => {

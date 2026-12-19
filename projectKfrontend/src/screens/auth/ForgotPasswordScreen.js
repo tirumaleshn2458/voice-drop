@@ -5,7 +5,7 @@ import { AUTH_ROUTES } from '../../navigation/routes';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../customStyles/main';
 import { AuthBrandHeader } from './components/AuthBrandHeader';
-import { RText as Text } from '../../RivalarcUI/components/RText';
+import { RText as Text } from '../../DropUI/components/RText';
 
 const OTP_LENGTH = 6;
 

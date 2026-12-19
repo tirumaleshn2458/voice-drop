@@ -6,12 +6,12 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
-import { VoiceDropCard } from '../../RivalarcUI/features/feed/audioDrop';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
+import { VoiceDropCard } from '../../DropUI/features/feed/audioDrop';
 import { APP_CONFIG } from '../../config';
 import { useTheme } from '../../customStyles/main';
 import { APP_ROUTES } from '../../navigation/routes';

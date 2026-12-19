@@ -8,7 +8,7 @@ const generate = require('@babel/generator').default;
 
 const SRC_DIR = path.join(process.cwd(), 'src');
 const EXCLUDED_PREFIXES = [
-  path.join(SRC_DIR, 'RivalarcUI', 'assets', 'icons'),
+  path.join(SRC_DIR, 'DropUI', 'assets', 'icons'),
 ];
 
 const COMPONENT_MAPPINGS = {

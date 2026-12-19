@@ -27,7 +27,7 @@ import { navigationRef, onNavigationReady } from './navigationRef';
 import { APP_LINKING } from './deepLinking';
 import { resolveStatusFromSession, useAuthStore } from '../store/authStore';
 import { useTheme } from '../customStyles/main';
-import { AppTabBar } from '../RivalarcUI/components/AppTabBar';
+import { AppTabBar } from '../DropUI/components/AppTabBar';
 import { RecordingBottomSheet } from '../features/recording/RecordingBottomSheet';
 
 const Stack = createNativeStackNavigator();

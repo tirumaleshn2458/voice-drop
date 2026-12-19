@@ -56,7 +56,7 @@ export const APP_CONFIG = Object.freeze({
     tagline: getRuntimeValue(['VOICE_DROP_TAGLINE', 'PROJECTK_TAGLINE'], 'Hear the city, one voice at a time'),
     supportEmail,
     companyLegalName: getRuntimeValue(['VOICE_DROP_COMPANY_NAME', 'PROJECTK_COMPANY_NAME'], 'projectk'),
-    logoSource: require('../RivalarcUI/assets/media/logo/logo.png'),
+    logoSource: require('../DropUI/assets/media/logo/logo.png'),
   }),
 
   urls: Object.freeze({

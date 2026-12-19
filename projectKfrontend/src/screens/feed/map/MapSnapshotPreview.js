@@ -15,10 +15,10 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
-import { RIcon } from '../../../RivalarcUI/components/RIcon';
-import { RText } from '../../../RivalarcUI/components/RText';
-import { RTouch } from '../../../RivalarcUI/components/RTouch';
-import { RView } from '../../../RivalarcUI/components/RView';
+import { RIcon } from '../../../DropUI/components/RIcon';
+import { RText } from '../../../DropUI/components/RText';
+import { RTouch } from '../../../DropUI/components/RTouch';
+import { RView } from '../../../DropUI/components/RView';
 import { useTheme } from '../../../customStyles/main';
 import { APP_CONFIG } from '../../../config';
 import { MapCore } from './core';

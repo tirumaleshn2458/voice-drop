@@ -23,17 +23,17 @@ import { useIsFocused, useNavigation, useRoute } from '@react-navigation/native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 
-import { RView } from '../../RivalarcUI/components/RView';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RGradient } from '../../RivalarcUI/components/RGradient';
+import { RView } from '../../DropUI/components/RView';
+import { RText } from '../../DropUI/components/RText';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RGradient } from '../../DropUI/components/RGradient';
 import {
   CompactVoiceDropCard,
   VoiceDropCard,
-} from '../../RivalarcUI/features/feed/audioDrop';
-import { SafetyActionSheet } from '../../RivalarcUI/features/safety/SafetyActionSheet';
+} from '../../DropUI/features/feed/audioDrop';
+import { SafetyActionSheet } from '../../DropUI/features/safety/SafetyActionSheet';
 import { useTheme } from '../../customStyles/main';
 import { APP_ROUTES } from '../../navigation/routes';
 import { useAuthStore } from '../../store/authStore';

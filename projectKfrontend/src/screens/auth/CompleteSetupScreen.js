@@ -4,7 +4,7 @@ import { Alert, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../customStyles/main';
 import { AuthBrandHeader } from './components/AuthBrandHeader';
-import { RText as Text } from '../../RivalarcUI/components/RText';
+import { RText as Text } from '../../DropUI/components/RText';
 
 const EMOJI_CHOICES = ['🎙️', '🎧', '🔥', '✨', '🚀', '😎', '🦊', '🐺'];
 

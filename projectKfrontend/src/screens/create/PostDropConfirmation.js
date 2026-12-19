@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { Animated, Ring, usePop, useSettle } from '../../RivalarcUI/animations';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { Animated, Ring, usePop, useSettle } from '../../DropUI/animations';
 import { useTheme } from '../../customStyles/main';
 
 /**

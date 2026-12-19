@@ -5,12 +5,12 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "lint": "eslint src scripts __tests__ && npm run lint:rivalarcui-props",
+    "lint": "eslint src scripts __tests__ && npm run lint:dropui-props",
     "preflight:release": "node scripts/release-preflight.js",
     "start": "react-native start",
     "test": "jest",
-    "migrate:rivalarcui-props": "node scripts/migrate-rivalarcui-props.js",
-    "lint:rivalarcui-props": "node scripts/check-rivalarcui-inline-style.js"
+    "migrate:dropui-props": "node scripts/migrate-dropui-props.js",
+    "lint:dropui-props": "node scripts/check-dropui-inline-style.js"
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.2.9",

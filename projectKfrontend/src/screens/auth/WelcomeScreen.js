@@ -8,13 +8,13 @@ import {
 } from '../../services/auth/socialProviders';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../customStyles/main';
-import { RView } from '../../RivalarcUI/components/RView';
+import { RView } from '../../DropUI/components/RView';
 import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RGradient } from '../../RivalarcUI/components/RGradient';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RGradient } from '../../DropUI/components/RGradient';
 import { AuthBrandHeader } from './components/AuthBrandHeader';
 import { AuthSocialButtons } from './components/AuthSocialButtons';
-import { RText as Text } from '../../RivalarcUI/components/RText';
+import { RText as Text } from '../../DropUI/components/RText';
 import { height, width } from '../../constants';
 import { shouldUseGoogleMapsProvider } from '../../utils/mapProvider';
 import { VOICE_DROP_GOOGLE_DARK_STYLE } from '../../config/googleMapStyle';

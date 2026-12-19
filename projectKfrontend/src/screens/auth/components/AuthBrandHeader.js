@@ -2,8 +2,8 @@ import React, { memo } from 'react';
 import { Image, StyleSheet } from 'react-native';
 
 import { APP_CONFIG } from '../../../config';
-import { RText } from '../../../RivalarcUI/components/RText';
-import { RView } from '../../../RivalarcUI/components/RView';
+import { RText } from '../../../DropUI/components/RText';
+import { RView } from '../../../DropUI/components/RView';
 
 const AuthBrandHeaderBase = ({
   title = '',

@@ -1,4 +1,4 @@
-// RivalarcUI/components/RBottomSheet/RBottomSheetProvider.js
+// DropUI/components/RBottomSheet/RBottomSheetProvider.js
 import React, { createContext, useCallback, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 

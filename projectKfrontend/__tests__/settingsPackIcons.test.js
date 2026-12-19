@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-import { ICONS } from '../src/RivalarcUI/assets/icons';
+import { ICONS } from '../src/DropUI/assets/icons';
 
 const REQUIRED_KEYS = [
   'lock-square',
@@ -48,7 +48,7 @@ describe('settings pack icons', () => {
   });
 
   it('uses single-color pipeline with no hardcoded hex colors', () => {
-    const iconFile = path.join(__dirname, '../src/RivalarcUI/assets/icons/settingsPack.js');
+    const iconFile = path.join(__dirname, '../src/DropUI/assets/icons/settingsPack.js');
     const source = fs.readFileSync(iconFile, 'utf8');
     expect(source).not.toMatch(/#[0-9A-Fa-f]{3,8}/);
   });

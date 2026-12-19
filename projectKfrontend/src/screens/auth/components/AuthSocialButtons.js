@@ -1,9 +1,9 @@
 import React, { memo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { SocialProviderIcon } from '../../../RivalarcUI/components/SocialProviderIcon';
-import { RView } from '../../../RivalarcUI/components/RView';
-import { RText as Text } from '../../../RivalarcUI/components/RText';
+import { SocialProviderIcon } from '../../../DropUI/components/SocialProviderIcon';
+import { RView } from '../../../DropUI/components/RView';
+import { RText as Text } from '../../../DropUI/components/RText';
 
 const ProviderButton = ({ provider, label, onPress, disabled }) => (
   <Pressable

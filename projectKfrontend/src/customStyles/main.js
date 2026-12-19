@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo } from "react";
-import { DS } from "../RivalarcUI/designSystem";
+import { DS } from "../DropUI/designSystem";
 
 const DEFAULT_THEME = {
   mode: "dark",

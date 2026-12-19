@@ -15,13 +15,13 @@ import Reanimated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RTextField } from '../../RivalarcUI/components/RInput';
-import { RText } from '../../RivalarcUI/components/RText';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RView } from '../../RivalarcUI/components/RView';
-import { DS } from '../../RivalarcUI/designSystem';
-import { usePulse } from '../../RivalarcUI/animations';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RTextField } from '../../DropUI/components/RInput';
+import { RText } from '../../DropUI/components/RText';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RView } from '../../DropUI/components/RView';
+import { DS } from '../../DropUI/designSystem';
+import { usePulse } from '../../DropUI/animations';
 import { useTheme } from '../../customStyles/main';
 import { CREATE_FLOW_STATE } from '../feed/hooks/useVoiceDropCreateFlow';
 import { buildPreviewWaveWindow } from './previewWaveformWindow';

@@ -1,6 +1,6 @@
-import { composeRViewStyles, resolveRViewStyle } from '../src/RivalarcUI/components/RView';
-import { resolveRTextStyle } from '../src/RivalarcUI/components/RText';
-import { resolveRTouchStyle } from '../src/RivalarcUI/components/rTouchStyle';
+import { composeRViewStyles, resolveRViewStyle } from '../src/DropUI/components/RView';
+import { resolveRTextStyle } from '../src/DropUI/components/RText';
+import { resolveRTouchStyle } from '../src/DropUI/components/rTouchStyle';
 
 const COLORS = {
   primary: '#4680c6',
@@ -8,7 +8,7 @@ const COLORS = {
   shadow: 'rgba(0,0,0,0.3)',
 };
 
-describe('RivalarcUI prop resolvers', () => {
+describe('DropUI prop resolvers', () => {
   it('resolveRViewStyle supports token + raw spacing and layout props', () => {
     const style = resolveRViewStyle(
       {

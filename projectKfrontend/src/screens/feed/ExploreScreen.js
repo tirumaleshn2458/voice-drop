@@ -3,10 +3,10 @@ import { ActivityIndicator, StatusBar, StyleSheet } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { RScreen } from '../../RivalarcUI/components/RScreen';
-import { RView } from '../../RivalarcUI/components/RView';
-import { RTouch } from '../../RivalarcUI/components/RTouch';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
+import { RScreen } from '../../DropUI/components/RScreen';
+import { RView } from '../../DropUI/components/RView';
+import { RTouch } from '../../DropUI/components/RTouch';
+import { RIcon } from '../../DropUI/components/RIcon';
 import { useTheme } from '../../customStyles/main';
 import { useSettingsStore } from '../../store/settingsStore';
 import { MapCore } from './map/core';

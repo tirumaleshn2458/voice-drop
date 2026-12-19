@@ -20,8 +20,8 @@ import {
 } from '../../services/auth/socialProviders';
 import { APP_CONFIG } from '../../config';
 import { useTheme } from '../../customStyles/main';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RText as Text } from '../../RivalarcUI/components/RText';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RText as Text } from '../../DropUI/components/RText';
 import { AuthBrandHeader } from './components/AuthBrandHeader';
 import { AuthSocialButtons } from './components/AuthSocialButtons';
 

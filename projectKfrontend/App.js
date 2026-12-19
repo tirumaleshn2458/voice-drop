@@ -10,7 +10,7 @@ import {
   addNavigationReadyListener,
   navigateSafe,
 } from './src/navigation/navigationRef';
-import { DS } from './src/RivalarcUI/designSystem';
+import { DS } from './src/DropUI/designSystem';
 import { useAuthStore } from './src/store/authStore';
 import { useNotificationStore } from './src/store/notificationStore';
 import { useSettingsStore } from './src/store/settingsStore';

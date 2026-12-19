@@ -10,8 +10,8 @@ import React, {
 } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
-import { RView } from '../../../RivalarcUI/components/RView';
-import { RIcon } from '../../../RivalarcUI/components/RIcon';
+import { RView } from '../../../DropUI/components/RView';
+import { RIcon } from '../../../DropUI/components/RIcon';
 import { useTheme } from '../../../customStyles/main';
 import { shouldUseGoogleMapsProvider } from '../../../utils/mapProvider';
 import { APP_CONFIG } from '../../../config';

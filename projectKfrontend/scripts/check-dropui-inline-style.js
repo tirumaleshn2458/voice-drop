@@ -7,7 +7,7 @@ const t = require('@babel/types');
 
 const SRC_DIR = path.join(process.cwd(), 'src');
 const EXCLUDED_PREFIXES = [
-  path.join(SRC_DIR, 'RivalarcUI', 'assets', 'icons'),
+  path.join(SRC_DIR, 'DropUI', 'assets', 'icons'),
 ];
 
 const BANNED_INLINE_STYLE_KEYS = {
@@ -147,11 +147,11 @@ for (const filePath of files) {
 }
 
 if (fileViolations.length > 0) {
-  console.error('RivalarcUI inline style guard violations found:\n');
+  console.error('DropUI inline style guard violations found:\n');
   for (const violation of fileViolations) {
     console.error(`- ${violation}`);
   }
   process.exit(1);
 }
 
-console.log('RivalarcUI inline style guard: no violations found.');
+console.log('DropUI inline style guard: no violations found.');

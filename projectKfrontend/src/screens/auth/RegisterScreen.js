@@ -14,8 +14,8 @@ import {
 import { AUTH_ROUTES } from '../../navigation/routes';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../customStyles/main';
-import { RIcon } from '../../RivalarcUI/components/RIcon';
-import { RText as Text } from '../../RivalarcUI/components/RText';
+import { RIcon } from '../../DropUI/components/RIcon';
+import { RText as Text } from '../../DropUI/components/RText';
 import { AuthBrandHeader } from './components/AuthBrandHeader';
 
 const USERNAME_REGEX = /^[a-z0-9_]{3,40}$/;

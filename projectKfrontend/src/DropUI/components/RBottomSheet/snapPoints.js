@@ -1,4 +1,4 @@
-// RivalarcUI/components/RBottomSheet/snapPoints.js
+// DropUI/components/RBottomSheet/snapPoints.js
 /**
  * snapPoints input:
  * - number: absolute px height

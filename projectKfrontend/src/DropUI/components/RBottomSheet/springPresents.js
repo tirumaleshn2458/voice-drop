@@ -1,4 +1,4 @@
-// RivalarcUI/components/RBottomSheet/springPresets.js
+// DropUI/components/RBottomSheet/springPresets.js
 export const SPRING_PRESETS = {
   smooth: {
     damping: 26,
