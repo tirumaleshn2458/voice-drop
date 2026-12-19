@@ -35,7 +35,7 @@ The API expects it at `127.0.0.1:27017` in development.
 ## 2. Get the code
 
 ```sh
-git clone <your-repository-url> voice-drop
+git clone https://github.com/tirumaleshn2458/voice-drop.git voice-drop
 cd voice-drop
 ```
 
