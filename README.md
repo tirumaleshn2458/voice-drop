@@ -39,3 +39,7 @@ No keys, tokens or credentials are included. Every secret is read from an enviro
 ## License
 
 MIT. See `LICENSE`.
+
+## Documentation and license
+
+Design documentation (architecture, data, systems, decisions and known gaps) is in [docs/](docs/README.md) and is licensed under CC BY 4.0. The source code is licensed under MIT, see [LICENSE](LICENSE).
