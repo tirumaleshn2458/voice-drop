@@ -10,7 +10,7 @@
 
 A release runbook defines seven gates, run in order:
 
-1. **Backend settings.** A preflight script checks the production settings.
+1. **Backend settings.** A preflight script checks the production settings, including mail delivery and the list of trusted proxies.
 2. **App settings.** A preflight script checks runtime keys, that the API address is https and not local, map configuration, the push app identifier and release metadata.
 3. **Automated tests.** Backend and app suites.
 4. **Staging smoke test.** A script signs in against a deployed staging API and walks the main flows: health, sign-in, resume, nearby drops, settings, device registration and notifications.

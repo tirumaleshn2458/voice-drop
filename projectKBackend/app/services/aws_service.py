@@ -1,6 +1,7 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
+from uuid import uuid4
 
 import boto3
 
@@ -71,6 +72,11 @@ class AwsUploadService:
 
         return f"{filename}.{expected_extension}"
 
+    ALLOWED_CONTENT_TYPES = frozenset(
+        {"audio/mp4", "audio/m4a", "audio/mpeg", "audio/aac", "audio/wav", "audio/x-caf"}
+    )
+    UPLOAD_URL_TTL_SECONDS = 3600
+
     def _build_object_key(self, filename: str, folder: str, content_type: str | None = None) -> str:
         safe_folder = self._sanitize_segment(folder, "uploads")
         normalized_filename = self._normalize_filename_for_content_type(filename, content_type)
@@ -78,7 +84,9 @@ class AwsUploadService:
             normalized_filename,
             f"upload-{int(datetime.now(timezone.utc).timestamp())}.bin",
         )
-        return f"{safe_folder}/{safe_filename}"
+        # A random segment makes every key new, so one person cannot overwrite another's audio
+        # by asking for the same name, and keys cannot be guessed.
+        return f"{safe_folder}/{uuid4().hex}-{safe_filename}"
 
     def local_upload_root(self) -> Path:
         candidate = Path(self.settings.local_upload_root)
@@ -113,6 +121,9 @@ class AwsUploadService:
         return fallback_url
 
     def generate_upload_url(self, filename: str, content_type: str, folder: str) -> dict:
+        normalized_type = (content_type or "").split(";")[0].strip().lower()
+        if normalized_type not in self.ALLOWED_CONTENT_TYPES:
+            raise AppError("Unsupported audio type", "unsupported-content-type", 400)
         object_key = self._build_object_key(filename, folder, content_type=content_type)
         if not self._is_ready():
             raise AppError(
@@ -135,7 +146,7 @@ class AwsUploadService:
                 "Key": object_key,
                 "ContentType": content_type,
             },
-            ExpiresIn=3600,
+            ExpiresIn=self.UPLOAD_URL_TTL_SECONDS,
         )
 
         cloudfront_url = self.build_stream_public_url(object_key)
@@ -151,67 +162,7 @@ class AwsUploadService:
             "object_key": object_key,
             "content_type": content_type,
             "file_extension": file_extension,
-            "expires_at": datetime.now(timezone.utc).isoformat(),
-        }
-
-
-class SchedulerService:
-    def __init__(self, settings: Settings, logger) -> None:
-        self.settings = settings
-        self.logger = logger
-        self._scheduler_client = None
-
-    def _is_ready(self) -> bool:
-        return bool(
-            self.settings.aws_region
-            and self.settings.aws_access_key_id
-            and self.settings.aws_secret_access_key
-            and self.settings.aws_scheduler_role_arn
-        )
-
-    def _client(self):
-        if self._scheduler_client is None:
-            self._scheduler_client = boto3.client(
-                "scheduler",
-                region_name=self.settings.aws_region,
-                aws_access_key_id=self.settings.aws_access_key_id,
-                aws_secret_access_key=self.settings.aws_secret_access_key,
-            )
-        return self._scheduler_client
-
-    def schedule_once(self, name: str, run_at_utc, target_arn: str, payload: dict) -> dict:
-        if not self._is_ready():
-            raise AppError(
-                "AWS scheduler service is not configured",
-                "scheduler-not-configured",
-                503,
-            )
-
-        expression = f"at({run_at_utc.strftime('%Y-%m-%dT%H:%M:%S')})"
-        request_payload = {
-            "Name": name,
-            "ScheduleExpression": expression,
-            "FlexibleTimeWindow": {"Mode": "OFF"},
-            "Target": {
-                "Arn": target_arn,
-                "RoleArn": self.settings.aws_scheduler_role_arn,
-                "Input": str(payload),
-            },
-            "State": "ENABLED",
-        }
-
-        client = self._client()
-        try:
-            client.get_schedule(Name=name)
-            client.update_schedule(**request_payload)
-            action = "updated"
-        except client.exceptions.ResourceNotFoundException:
-            client.create_schedule(**request_payload)
-            action = "created"
-
-        return {
-            "name": name,
-            "action": action,
-            "schedule_expression": expression,
-            "target_arn": target_arn,
+            "expires_at": (
+                datetime.now(timezone.utc) + timedelta(seconds=self.UPLOAD_URL_TTL_SECONDS)
+            ).isoformat(),
         }

@@ -17,7 +17,8 @@ from app.core.middleware import RequestLoggingMiddleware, SimpleRateLimitMiddlew
 from app.db.mongo import mongo_manager
 from app.repositories.user_repository import InMemoryUserRepository, MongoUserRepository
 from app.services.auth_service import AuthService
-from app.services.aws_service import AwsUploadService, SchedulerService
+from app.services.aws_service import AwsUploadService
+from app.services.email_service import EmailService
 from app.services.container import ServiceContainer
 from app.services.feed_service import FeedService
 from app.services.nearby_activity_digest_service import NearbyActivityDigestService
@@ -94,6 +95,11 @@ def _validate_startup_configuration(settings, logger) -> None:
         errors.append("ONESIGNAL_REST_API_KEY must be configured in staging/production.")
     if not (settings.moderation_api_token or "").strip():
         errors.append("MODERATION_API_TOKEN must be configured in staging/production.")
+
+    if not (settings.smtp_host or "").strip() or not (settings.smtp_from_email or "").strip():
+        errors.append(
+            "SMTP_HOST and SMTP_FROM_EMAIL must be configured in staging/production so one-time codes can be delivered."
+        )
 
     if errors:
         for message in errors:
@@ -179,6 +185,7 @@ async def lifespan(app: FastAPI):
         user_repository=repository,
         session_store=session_store,
         token_service=token_service,
+        email_service=EmailService(settings, logger),
     )
     profile_service = ProfileService(
         repository,
@@ -230,7 +237,6 @@ async def lifespan(app: FastAPI):
             audio_url_resolver=aws_upload_service.build_stream_public_url,
         ),
         aws_upload_service=aws_upload_service,
-        scheduler_service=SchedulerService(settings, logger),
     )
 
     app.state.container = _container

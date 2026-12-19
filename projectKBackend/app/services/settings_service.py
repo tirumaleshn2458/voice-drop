@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 from datetime import datetime, timezone
-import random
 from typing import Any
 from uuid import uuid4
 
 from app.core.errors import AppError
+from app.services.otp import check_otp, generate_otp
 from app.core.security import hash_password, verify_password
 
 
@@ -268,7 +268,7 @@ class SettingsService:
             ttl_seconds=self.settings.settings_email_change_resend_cooldown_seconds,
         )
 
-        otp = f"{random.randint(0, 999999):06d}"
+        otp = generate_otp()
         otp_key = self._email_change_otp_key(username_key, next_email)
         await self.auth_service.session_store.set_json(
             key=otp_key,
@@ -281,12 +281,25 @@ class SettingsService:
             ttl_seconds=self.settings.settings_email_change_otp_ttl_seconds,
         )
 
+        try:
+            delivered = await self.auth_service.deliver_code(
+                to_email=next_email,
+                purpose="email-change",
+                otp=otp,
+                ttl_seconds=self.settings.settings_email_change_otp_ttl_seconds,
+                strict=True,
+            )
+        except AppError:
+            await self.auth_service.session_store.delete_key(otp_key)
+            await self.auth_service.session_store.delete_key(throttle_key)
+            raise
+
         response = {
             "otp_length": self.EMAIL_CHANGE_OTP_LENGTH,
             "expires_in_seconds": self.settings.settings_email_change_otp_ttl_seconds,
             "resend_after_seconds": self.settings.settings_email_change_resend_cooldown_seconds,
         }
-        if self.settings.server_mode == "development":
+        if self.settings.server_mode == "development" and not delivered:
             response["dev_otp"] = otp
 
         return response
@@ -299,7 +312,13 @@ class SettingsService:
         if not session:
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
-        if str(session.get("otp") or "") != str(otp):
+        if not await check_otp(
+            self.auth_service.session_store,
+            otp_key,
+            session,
+            otp,
+            self.settings.settings_email_change_otp_ttl_seconds,
+        ):
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
         verification_token = str(uuid4())

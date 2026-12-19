@@ -501,7 +501,7 @@ def test_aws_upload_unconfigured_returns_service_unavailable_in_development(clie
     response = client.post(
         "/api/aws/upload-url",
         headers={"Authorization": f"Bearer {token}"},
-        json={"filename": "sample.jpg", "content_type": "image/jpeg", "folder": "avatars"},
+        json={"filename": "sample.m4a", "content_type": "audio/mp4", "folder": "voice-drops"},
     )
     assert response.status_code == 503
     assert response.json()["reason"] == "aws-not-configured"

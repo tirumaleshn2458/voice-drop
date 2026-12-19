@@ -17,4 +17,3 @@ class ServiceContainer:
     onesignal_push_service: object
     feed_service: object
     aws_upload_service: object
-    scheduler_service: object

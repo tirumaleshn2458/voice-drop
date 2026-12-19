@@ -55,7 +55,6 @@ class Settings(BaseSettings):
     aws_secret_access_key: str | None = None
     aws_s3_upload_bucket: str | None = None
     aws_cloudfront_base_url: str | None = None
-    aws_scheduler_role_arn: str | None = None
     local_upload_root: str = "local_uploads"
 
     onesignal_app_id: str | None = None
@@ -64,6 +63,15 @@ class Settings(BaseSettings):
     moderation_api_token: str | None = None
     notification_follower_group_window_seconds: int = 15 * 60
     notification_nearby_digest_window_seconds: int = 30 * 60
+
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+    smtp_from_email: str | None = None
+    smtp_use_tls: bool = True
+
+    trusted_proxy_ips: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     rate_limit_enabled: bool = True
     rate_limit_window_seconds: int = 60
@@ -127,6 +135,11 @@ class Settings(BaseSettings):
     def parse_cors_allow_origins(cls, value):
         parsed = cls._parse_list_env(value)
         return parsed or ["*"]
+
+    @field_validator("trusted_proxy_ips", mode="before")
+    @classmethod
+    def parse_trusted_proxy_ips(cls, value):
+        return cls._parse_list_env(value)
 
     @field_validator("google_client_ids", mode="before")
     @classmethod

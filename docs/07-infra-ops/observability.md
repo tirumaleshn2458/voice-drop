@@ -8,7 +8,7 @@
 
 ## Flow
 
-Logs are JSON. Every response carries a request identifier. A health route reports liveness. A system information route reports the server mode and whether the development login, uploads and the scheduler are configured.
+Logs are JSON. Every response carries a request identifier. A health route reports liveness. A system information route reports the server mode and whether the development login and uploads are configured.
 
 ## Limits and known gaps
 

@@ -47,7 +47,7 @@ The routes the app calls, grouped by job. Every response uses one envelope. Requ
 | Route | Job |
 | --- | --- |
 | POST aws/upload-url | A presigned upload address and object key |
-| PUT and GET uploads/local/{key} | Local upload and playback for development |
+| PUT and GET uploads/local/{key} | Local upload and playback. Available in development only |
 
 ## Notifications and settings
 
@@ -69,8 +69,7 @@ The routes the app calls, grouped by job. Every response uses one envelope. Requ
 | Route | Job |
 | --- | --- |
 | GET health | Liveness |
-| GET api/system/info | Mode, whether the development login is on, whether uploads and the scheduler are configured |
-| POST scheduler/schedule | Create or update a one-time cloud schedule. See [Known gaps](../known-gaps.md) |
+| GET api/system/info | Mode, whether the development login is on, whether uploads are configured |
 
 ## Limits and known gaps
 

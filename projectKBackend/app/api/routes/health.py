@@ -27,6 +27,5 @@ async def system_info(request: Request):
             "mode": container.settings.server_mode,
             "fallback_login_enabled": bool(container.settings.allow_dev_fallback_login),
             "aws_upload_configured": bool(container.settings.aws_s3_upload_bucket),
-            "aws_scheduler_configured": bool(container.settings.aws_scheduler_role_arn),
         }
     )

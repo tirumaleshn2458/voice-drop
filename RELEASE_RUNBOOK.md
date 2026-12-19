@@ -17,6 +17,8 @@ Required for pass:
 - `ALLOW_DEV_FALLBACK_LOGIN=false`
 - explicit `CORS_ALLOW_ORIGINS` (no `*`)
 - `ONESIGNAL_APP_ID`, `ONESIGNAL_REST_API_KEY`, and `MODERATION_API_TOKEN` configured
+- `SMTP_HOST` and `SMTP_FROM_EMAIL` configured (one-time codes are sent by email)
+- `TRUSTED_PROXY_IPS` set to the reverse proxies in front of the API, if any
 
 Required for audio uploads/streaming:
 - `AWS_CLOUDFRONT_BASE_URL=https://<your-distribution-domain>`

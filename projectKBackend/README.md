@@ -44,6 +44,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 4000 --reload
   - `ONESIGNAL_REST_API_KEY`
   - `ONESIGNAL_API_BASE_URL` (optional, defaults to `https://api.onesignal.com`)
   - `MODERATION_API_TOKEN` for secure moderation status endpoints
+  - `SMTP_HOST` and `SMTP_FROM_EMAIL` (required in staging and production; also `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_USE_TLS`) so one-time codes are emailed
+  - `TRUSTED_PROXY_IPS` for the reverse proxies allowed to set `X-Forwarded-For`
   - `NOTIFICATION_FOLLOWER_GROUP_WINDOW_SECONDS` (default `900`)
   - `NOTIFICATION_NEARBY_DIGEST_WINDOW_SECONDS` (default `1800`)
 - Lightweight request rate limiting is enabled by default for auth/upload-sensitive paths.

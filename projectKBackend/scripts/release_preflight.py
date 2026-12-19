@@ -46,6 +46,10 @@ def run_mode_specific_checks(settings: Settings) -> List[str]:
             warnings.append("ONESIGNAL_REST_API_KEY is empty. Push notifications cannot be sent.")
         if not settings.moderation_api_token:
             warnings.append("MODERATION_API_TOKEN is empty. Moderation status update endpoints are not secured.")
+        if not settings.smtp_host or not settings.smtp_from_email:
+            warnings.append(
+                "SMTP_HOST or SMTP_FROM_EMAIL is empty. One-time codes cannot be emailed, and staging/production will refuse to start."
+            )
         if settings.server_mode == "staging":
             if not (settings.redis_url_staging or settings.redis_url_production):
                 warnings.append("REDIS_URL_STAGING/REDIS_URL_PRODUCTION is empty. Session store will fall back to in-memory.")

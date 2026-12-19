@@ -19,7 +19,7 @@ A service that starts with a default secret, an open origin list or a half-confi
 
 ## Decision
 
-In staging and production the API validates its settings at startup and exits with a list of problems. It checks for a database address, signing secrets that are not defaults and are at least 24 characters long, the development login turned off, an explicit origin list without a wildcard, storage settings that are all present or all absent, https for the CDN and push provider addresses, and a push app identifier. A separate preflight script runs the same checks before a release.
+In staging and production the API validates its settings at startup and exits with a list of problems. It checks for a database address, signing secrets that are not defaults and are at least 24 characters long, the development login turned off, an explicit origin list without a wildcard, storage settings that are all present or all absent, https for the CDN and push provider addresses, a push app identifier, and mail settings so one-time codes can be sent. A separate preflight script runs the same checks before a release.
 
 ## Consequences
 

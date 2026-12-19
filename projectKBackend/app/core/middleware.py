@@ -1,4 +1,5 @@
 import asyncio
+import ipaddress
 from collections import deque
 import math
 import time
@@ -29,19 +30,42 @@ class SimpleRateLimitMiddleware(BaseHTTPMiddleware):
         self.upload_limit = max(10, int(getattr(settings, "rate_limit_upload_max_requests", 80) or 80))
         self._buckets: dict[str, deque[float]] = {}
         self._lock = asyncio.Lock()
+        self._calls_since_purge = 0
+        self._trusted_networks = []
+        for item in getattr(settings, "trusted_proxy_ips", None) or []:
+            try:
+                self._trusted_networks.append(ipaddress.ip_network(str(item).strip(), strict=False))
+            except ValueError:
+                continue
 
-    @staticmethod
-    def _resolve_client_id(request: Request) -> str:
-        forwarded_for = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
-        if forwarded_for:
-            return forwarded_for
+    def _resolve_client_id(self, request: Request) -> str:
+        """Identify the caller.
 
+        Forwarded headers are caller-controlled, so they are used only when the direct peer is a
+        configured trusted proxy. Walking the chain from the right, the first address that is not
+        itself a trusted proxy is the client.
+        """
+        peer = request.client.host if request.client else ""
+        if not peer or not self._is_trusted(peer):
+            return peer or "unknown-client"
+
+        chain = [
+            item.strip()
+            for item in (request.headers.get("x-forwarded-for") or "").split(",")
+            if item.strip()
+        ]
+        for address in reversed(chain):
+            if not self._is_trusted(address):
+                return address
         real_ip = (request.headers.get("x-real-ip") or "").strip()
-        if real_ip:
-            return real_ip
+        return real_ip or peer
 
-        client_host = request.client.host if request.client else ""
-        return client_host or "unknown-client"
+    def _is_trusted(self, address: str) -> bool:
+        try:
+            ip = ipaddress.ip_address(address)
+        except ValueError:
+            return False
+        return any(ip in network for network in self._trusted_networks)
 
     def _resolve_policy(self, request: Request) -> tuple[str, int] | None:
         method = (request.method or "").upper()
@@ -75,6 +99,12 @@ class SimpleRateLimitMiddleware(BaseHTTPMiddleware):
         window_start = now - self.window_seconds
 
         async with self._lock:
+            self._calls_since_purge += 1
+            if self._calls_since_purge >= 500:
+                self._calls_since_purge = 0
+                stale = [key for key, items in self._buckets.items() if not items or items[-1] < window_start]
+                for key in stale:
+                    del self._buckets[key]
             entries = self._buckets.get(bucket_key)
             if entries is None:
                 entries = deque()

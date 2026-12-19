@@ -15,10 +15,20 @@ What is unfinished or limited, written as plainly as what works.
 
 ## Security
 
-- **One-time schedule route.** Any signed-in user can ask the API to create or update a cloud schedule, choosing its name, time, target and input. The only checks are that the scheduler is configured and the user is signed in. The permissions of the scheduler role limit the damage, but the route has no per-user or admin check and no list of allowed targets. It should be restricted or removed before real use.
-- **Verification codes are not delivered.** The API generates and stores a six-digit code for registration, password reset and email change, and returns it in the response only in development. The code contains no email sender, so these flows need a delivery step before production use.
-- **Code generation.** The codes come from a general-purpose random generator, not a cryptographic one.
-- **Client identity for rate limits.** See [Request protections](06-integrations-security/request-protections.md).
+- Codes are stored in the session store in plain form for their short lifetime, not hashed.
+- The API creates a drop from any audio object key it is given and does not check who uploaded that key. New keys carry a random segment, so they cannot be guessed, but ownership is not recorded.
+- Presigned uploads do not cap file size at the storage layer.
+- The system information route needs no sign-in and reports the server mode and whether the development login is on.
+- Rate limit counters are in process memory. See [Request protections](06-integrations-security/request-protections.md).
+
+## Resolved before publication
+
+Review of the code found four problems. They are fixed and covered by tests, and the reasoning is in [006](04-decisions/006-codes-delivery-and-attempt-limits.md) and [007](04-decisions/007-trust-forwarded-headers-only-from-proxies.md).
+
+- A route let any signed-in user create or update cloud schedules with a target and input of their choosing. It was removed, because nothing in the app used it.
+- One-time codes were generated and stored but never sent. They are now emailed, and staging and production refuse to start without mail settings.
+- Codes came from a general-purpose random generator and could be guessed without limit. They now use a cryptographic source, are compared in constant time, and are destroyed after five wrong tries.
+- Upload keys were chosen by the caller, so one person could overwrite another's audio by asking for the same name, and any content type was accepted. Keys now carry a random segment, only audio types are accepted, and the local disk upload routes work in development only, with a size cap.
 
 ## Operations
 

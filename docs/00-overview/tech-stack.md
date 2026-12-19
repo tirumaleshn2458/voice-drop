@@ -11,6 +11,7 @@
 | Database | MongoDB through an async driver | Documents and geospatial queries |
 | Sessions | Redis, with an in-memory fallback | Revocable sessions |
 | Tokens | Signed JWT pairs | Short-lived access, longer refresh |
+| Email | SMTP | One-time codes |
 | Audio | S3 presigned uploads and a CDN | Audio never passes through the API |
 | Website | Vite and React | A separate landing site |
 | Tests | pytest on the API, Jest on the app | See [Testing strategy](../07-infra-ops/testing-strategy.md) |

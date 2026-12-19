@@ -1,4 +1,3 @@
-import random
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -13,6 +12,8 @@ from app.schemas.auth import (
     RegisterEmailVerifyRequest,
     RegisterRequest,
 )
+from app.services.email_service import EmailDeliveryError
+from app.services.otp import check_otp, generate_otp
 from app.services.token_service import TokenService
 
 
@@ -33,12 +34,36 @@ class AuthService:
         user_repository,
         session_store,
         token_service: TokenService,
+        email_service=None,
     ) -> None:
         self.settings = settings
         self.logger = logger
         self.user_repository = user_repository
         self.session_store = session_store
         self.token_service = token_service
+        self.email_service = email_service
+
+    async def deliver_code(
+        self, *, to_email: str, purpose: str, otp: str, ttl_seconds: int, strict: bool
+    ) -> bool:
+        """Email a one-time code. Returns True if it was sent.
+
+        With strict=True a delivery failure raises, so the caller can tell the person.
+        With strict=False it is only logged, so the response cannot reveal whether an account exists.
+        """
+        if self.email_service is None or not self.email_service.configured:
+            return False
+        try:
+            await self.email_service.send_code(
+                to_email=to_email, purpose=purpose, otp=otp, ttl_seconds=ttl_seconds
+            )
+        except EmailDeliveryError:
+            if strict:
+                raise AppError(
+                    "We could not send the code. Please try again.", "email-delivery-failed", 502
+                )
+            return False
+        return True
 
     def _default_emoji(self, username: str) -> str:
         normalized = (username or "").strip().lower()
@@ -242,7 +267,7 @@ class AuthService:
             ttl_seconds=REGISTER_EMAIL_RESEND_COOLDOWN_SECONDS,
         )
 
-        otp = f"{random.randint(0, 999999):06d}"
+        otp = generate_otp()
         otp_key = self._register_email_otp_key_for_email(email)
         await self.session_store.set_json(
             key=otp_key,
@@ -254,12 +279,25 @@ class AuthService:
             ttl_seconds=self.settings.register_email_otp_ttl_seconds,
         )
 
+        try:
+            delivered = await self.deliver_code(
+                to_email=email,
+                purpose="register",
+                otp=otp,
+                ttl_seconds=self.settings.register_email_otp_ttl_seconds,
+                strict=True,
+            )
+        except AppError:
+            await self.session_store.delete_key(otp_key)
+            await self.session_store.delete_key(throttle_key)
+            raise
+
         response = {
             "otp_length": REGISTER_EMAIL_OTP_LENGTH,
             "expires_in_seconds": self.settings.register_email_otp_ttl_seconds,
             "resend_after_seconds": REGISTER_EMAIL_RESEND_COOLDOWN_SECONDS,
         }
-        if self.settings.server_mode == "development":
+        if self.settings.server_mode == "development" and not delivered:
             response["dev_otp"] = otp
         return response
 
@@ -270,7 +308,9 @@ class AuthService:
         if not session:
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
-        if str(session.get("otp") or "") != str(payload.otp):
+        if not await check_otp(
+            self.session_store, otp_key, session, payload.otp, self.settings.register_email_otp_ttl_seconds
+        ):
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
         verification_token = str(uuid4())
@@ -517,7 +557,7 @@ class AuthService:
                 "resend_after_seconds": FORGOT_PASSWORD_RESEND_COOLDOWN_SECONDS,
             }
 
-        otp = f"{random.randint(0, 999999):06d}"
+        otp = generate_otp()
         otp_key = self._forgot_password_session_key_for_username(user["username"])
         await self.session_store.set_json(
             key=otp_key,
@@ -529,13 +569,23 @@ class AuthService:
             ttl_seconds=self.settings.forgot_password_otp_ttl_seconds,
         )
 
-        self.logger.info(f"auth.reset.otp.generated username={user['username']}")
-        return {
+        delivered = await self.deliver_code(
+            to_email=str(user.get("email") or ""),
+            purpose="password-reset",
+            otp=otp,
+            ttl_seconds=self.settings.forgot_password_otp_ttl_seconds,
+            strict=False,
+        )
+        self.logger.info(f"auth.reset.otp.generated username={user['username']} delivered={delivered}")
+        response = {
             "delivery": "if-account-exists",
             "otp_length": FORGOT_PASSWORD_OTP_LENGTH,
             "expires_in_seconds": self.settings.forgot_password_otp_ttl_seconds,
             "resend_after_seconds": FORGOT_PASSWORD_RESEND_COOLDOWN_SECONDS,
         }
+        if self.settings.server_mode == "development" and not delivered:
+            response["dev_otp"] = otp
+        return response
 
     async def forgot_password_verify(self, payload: ForgotPasswordVerifyRequest) -> dict:
         identity = self._normalize_identity(payload.input)
@@ -548,7 +598,9 @@ class AuthService:
         if not session:
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
-        if str(session.get("otp") or "") != str(payload.otp):
+        if not await check_otp(
+            self.session_store, otp_key, session, payload.otp, self.settings.forgot_password_otp_ttl_seconds
+        ):
             raise AppError("Invalid or expired code", "invalid-or-expired-otp", 400)
 
         reset_token = str(uuid4())
