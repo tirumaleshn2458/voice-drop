@@ -9,7 +9,7 @@
 
 ## Flow
 
-1. **Sign in.** Email and password, Google, or Apple. Registration and password reset confirm the email with a code. Changing an email also needs a code.
+1. **Sign in.** Email and password, Google, or Apple. Registration and password reset use a six-digit code. See Known gaps for how it is delivered. Changing an email also needs a code.
 2. **Tokens.** The API issues an access token and a refresh token. Both carry the username, a device identifier and a session identifier.
 3. **Session store.** Sessions are held in Redis with a time to live.
 4. **Refresh.** The app exchanges the refresh token for a new pair.
