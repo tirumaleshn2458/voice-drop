@@ -17,7 +17,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 4000 --reload
 - Dev fallback login bootstrap (`new_project` / `123456`) gated by config
 - Profile APIs
 - Feed compatibility APIs (`/retrieve-drop-hotspots`, `/retrieve-nearby-drops`)
-- AWS upload URL + scheduler service stubs (safe when not configured)
+- AWS upload URL service (answers "not configured" until the storage settings are set)
 - Structured request logging and uniform response envelopes
 - OneSignal-backed notification system (in-app + push) with grouped anti-spam rules
 
