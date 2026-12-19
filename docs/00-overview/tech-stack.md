@@ -2,6 +2,11 @@
 
 [Docs](../README.md) › Overview
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/readme/built-with-dark.svg">
+  <img alt="Technologies used in Voice Drop" src="../../assets/readme/built-with-light.svg" width="100%">
+</picture>
+
 | Layer | Choice | Why it is here |
 | --- | --- | --- |
 | Mobile app | React Native 0.84, React Navigation, Zustand, Axios | One codebase for iOS and Android |

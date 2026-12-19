@@ -8,6 +8,13 @@
 - Make distance a rule the server enforces, not a hint the client follows.
 - Make staging and production refuse to start with weak or missing settings.
 
+## Diagram
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/readme/architecture-dark.svg">
+  <img alt="System architecture. The mobile app calls one FastAPI service. The service uses MongoDB, Redis, OneSignal, SMTP email and object storage with a CDN." src="../../assets/readme/architecture-light.svg" width="100%">
+</picture>
+
 ## Parts
 
 | Part | Role |

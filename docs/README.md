@@ -24,6 +24,7 @@ How a location-based voice app was designed, and why. These documents describe t
 | Operations | [Testing strategy](07-infra-ops/testing-strategy.md) | Layers and gaps |
 | Operations | [Observability](07-infra-ops/observability.md) | What can be seen |
 | Decisions | [003](04-decisions/003-presigned-direct-uploads.md), [004](04-decisions/004-session-pair-with-redis.md), [005](04-decisions/005-hotspots-instead-of-pins.md), [006](04-decisions/006-codes-delivery-and-attempt-limits.md), [007](04-decisions/007-trust-forwarded-headers-only-from-proxies.md) | Uploads, sessions, hotspots, codes, client identity |
+| Product | [Features](08-product/features.md) | What a person can do, by job |
 | Style | [Documentation standard](STYLE.md) | Rules for these documents |
 | Gaps | [Known gaps](known-gaps.md) | What is unfinished or limited |
 

@@ -7,6 +7,11 @@
 - Keep audio traffic away from the API servers.
 - Make the stored reference independent of where the audio is served from.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/readme/drop-flow-dark.svg">
+  <img alt="Four steps: ask for an upload address, upload to object storage, create the drop, play from the CDN." src="../../assets/readme/drop-flow-light.svg" width="100%">
+</picture>
+
 ## Flow
 
 1. **Request an upload address.** The app sends a file name, a content type and a folder. Only audio content types are accepted. The API sanitizes the name, aligns the file extension with the content type and builds an object key with a random segment, so the key is new every time.

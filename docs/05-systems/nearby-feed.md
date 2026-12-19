@@ -12,6 +12,11 @@
 
 Each drop carries its coordinates. Nearby queries use a geospatial filter over a circle around the viewer. Drops from users the viewer has hidden, and drops the viewer has hidden, are left out.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/readme/nearby-flow-dark.svg">
+  <img alt="Four steps: send position and radius, filter and page, hotspots, listen with a distance check." src="../../assets/readme/nearby-flow-light.svg" width="100%">
+</picture>
+
 ## Flow
 
 1. **Nearby request.** The app sends its position, a radius between 100 and 1,000 meters, a page size up to 100 and an optional cursor. The default radius is 100 meters and the default page size is 12.
