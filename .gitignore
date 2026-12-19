@@ -1,0 +1,41 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.p12
+*.jks
+*.keystore
+!debug.keystore
+google-services.json
+GoogleService-Info.plist
+serviceAccount*.json
+
+# Local data
+local_uploads/
+
+# Dependencies and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+coverage/
+Pods/
+vendor/bundle/
+DerivedData/
+.gradle/
+.cxx/
+*.ipa
+
+# Editor and OS
+.DS_Store
+.idea/
+xcuserdata/
+local.properties

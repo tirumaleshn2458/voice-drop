@@ -1,0 +1,4 @@
+import { THEME_COLORS_DARK, THEME_COLORS_LIGHT } from '../../config';
+
+export const COLORS_DARK = THEME_COLORS_DARK;
+export const COLORS_LIGHT = THEME_COLORS_LIGHT;
